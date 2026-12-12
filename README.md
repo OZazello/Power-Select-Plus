@@ -31,6 +31,37 @@ Public releases began at **1.0**. Earlier development builds used 3.x versions. 
 - **Hover styles** — solid highlights or outlines that leave Blender's selection colors visible.
 - **F1 reference** — mode-specific shortcuts, grouped actions and miniature panel buttons.
 
+### Hover highlights
+
+Hover over a face, edge or vertex. Cyan marks what you can drag without switching selection modes. Turn on **Outline highlights** to keep Blender’s orange selection visible inside the outline.
+
+![Solid and outline highlights on faces, edges and vertices](docs/images/mesh-highlight.svg)
+
+On curves, grab a control point or a visible Bézier handle. In the UV Editor, hover over a UV vertex, edge or face to preview your target.
+
+![Curve control point, Bézier handle and UV face highlights](docs/images/curve-uv.svg)
+
+### Selection gestures
+
+Drag from empty space to draw a box. Hold **Ctrl** to draw a lasso. Start the same **Ctrl** drag on an element to brush across the mesh or UVs. The cyan dot marks where the drag starts.
+
+![Box, lasso and Ctrl brush selection on mesh and UV faces](docs/images/selection.svg)
+
+### Insert, move and merge
+
+Hover over an edge and press **Period (.)** to insert a vertex. Drag the new vertex to reshape the mesh. To merge, enable the **square with a dot** in the panel, drag the vertex onto its neighbor and release.
+
+![Insert a vertex on an edge, drag it and use Auto Merge](docs/images/point-editing.svg)
+
+### Shortcut reference and settings
+
+Press **F1** to hide or show shortcuts for the current mode. Click the **gear** in the bottom panel to adjust the highlight color, outline style and pick distances for vertices and edges.
+
+<p>
+  <img src="docs/images/shortcuts.png" width="46%" alt="F1 shortcut reference in Edit Mesh">
+  <img src="docs/images/settings.png" width="46%" alt="Power Select Plus settings panel">
+</p>
+
 ## Controls
 
 **LMB** means the left mouse button. Shift actions follow the **+ / −** panel toggle.

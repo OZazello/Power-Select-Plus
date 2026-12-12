@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="528" viewBox="0 0 1080 528" stroke-linejoin="round" stroke-linecap="round">
+<rect width="1080" height="528" fill="#151c26"/>
+<rect x="6" y="6" width="348" height="252" rx="14" fill="#222d3b"/>
+<text x="180" y="230" font-family="Arial, sans-serif" font-weight="bold" font-size="22" text-anchor="middle" fill="#edf5ff">Face  /  Solid</text>
+<g transform="translate(180 107)">
+<path d="M-90 -43L0 0V85L-90 40Z" stroke="#8698af" stroke-width="2" fill="#44556c" />
+<path d="M90 -43L0 0V85L90 40Z" stroke="#8698af" stroke-width="2" fill="#314055" />
+<path d="M0 -81L90 -43L0 0L-90 -43Z" stroke="#8698af" stroke-width="2" fill="#64768b" />
+<path d="M0 -81L90 -43L0 0L-90 -43Z" stroke="#36d6ff" stroke-width="4" fill="#248fb2" />
+<circle cx="0" cy="-81" r="4" fill="#edf5ff" stroke="#151c26" stroke-width="2"/>
+<circle cx="90" cy="-43" r="4" fill="#edf5ff" stroke="#151c26" stroke-width="2"/>
+<circle cx="0" cy="0" r="4" fill="#edf5ff" stroke="#151c26" stroke-width="2"/>
+<circle cx="-90" cy="-43" r="4" fill="#edf5ff" stroke="#151c26" stroke-width="2"/>
+<circle cx="-90" cy="40" r="4" fill="#edf5ff" stroke="#151c26" stroke-width="2"/>
+<circle cx="0" cy="85" r="4" fill="#edf5ff" stroke="#151c26" stroke-width="2"/>
+<circle cx="90" cy="40" r="4" fill="#edf5ff" stroke="#151c26" stroke-width="2"/>
+<g transform="translate(6 -39)">
+<path d="M0 0V32L8 25L15 39L22 35L15 22L26 21Z" stroke="#151c26" stroke-width="2" fill="#edf5ff" />
+</g>
+</g>
+<rect x="366" y="6" width="348" height="252" rx="14" fill="#222d3b"/>
+<text x="540" y="230" font-family="Arial, sans-serif" font-weight="bold" font-size="22" text-anchor="middle" fill="#edf5ff">Edge  /  Solid</text>
+<g transform="translate(540 107)">
+<path d="M-90 -43L0 0V85L-90 40Z" stroke="#8698af" stroke-width="2" fill="#44556c" />
+<path d="M90 -43L0 0V85L90 40Z" stroke="#8698af" stroke-width="2" fill="#314055" />
+<path d="M0 -81L90 -43L0 0L-90 -43Z" stroke="#8698af" stroke-width="2" fill="#64768b" />
+<path d="M0 0L90 -43" stroke="#36d6ff" stroke-width="9" fill="none" />
+<circle cx="0" cy="-81" r="4" fill="#edf5ff" stroke="#151c26" stroke-width="2"/>
+<circle cx="90" cy="-43" r="4" fill="#edf5ff" stroke="#151c26" stroke-width="2"/>
+<circle cx="0" cy="0" r="4" fill="#edf5ff" stroke="#151c26" stroke-width="2"/>
+<circle cx="-90" cy="-43" r="4" fill="#edf5ff" stroke="#151c26" stroke-width="2"/>
+<circle cx="-90" cy="40" r="4" fill="#edf5ff" stroke="#151c26" stroke-width="2"/>
+<circle cx="0" cy="85" r="4" fill="#edf5ff" stroke="#151c26" stroke-width="2"/>
+<circle cx="90" cy="40" r="4" fill="#edf5ff" stroke="#151c26" stroke-width="2"/>
+<g transform="translate(44 -20)">
+<path d="M0 0V32L8 25L15 39L22 35L15 22L26 21Z" stroke="#151c26" stroke-width="2" fill="#edf5ff" />
+</g>
+</g>
+<rect x="726" y="6" width="348" height="252" rx="14" fill="#222d3b"/>
+<text x="900" y="230" font-family="Arial, sans-serif" font-weight="bold" font-size="22" text-anchor="middle" fill="#edf5ff">Vertex  /  Solid</text>
+<g transform="translate(900 107)">
+<path d="M-90 -43L0 0V85L-90 40Z" stroke="#8698af" stroke-width="2" fill="#44556c" />
+<path d="M90 -43L0 0V85L90 40Z" stroke="#8698af" stroke-width="2" fill="#314055" />
+<path d="M0 -81L90 -43L0 0L-90 -43Z" stroke="#8698af" stroke-width="2" fill="#64768b" />
+<circle cx="0" cy="-81" r="4" fill="#edf5ff" stroke="#151c26" stroke-width="2"/>
+<circle cx="90" cy="-43" r="4" fill="#edf5ff" stroke="#151c26" stroke-width="2"/>
+<circle cx="0" cy="0" r="4" fill="#edf5ff" stroke="#151c26" stroke-width="2"/>
+<circle cx="-90" cy="-43" r="4" fill="#edf5ff" stroke="#151c26" stroke-width="2"/>
+<circle cx="-90" cy="40" r="4" fill="#edf5ff" stroke="#151c26" stroke-width="2"/>
+<circle cx="0" cy="85" r="4" fill="#edf5ff" stroke="#151c26" stroke-width="2"/>
+<circle cx="90" cy="40" r="4" fill="#edf5ff" stroke="#151c26" stroke-width="2"/>
+<circle cx="0" cy="0" r="12" fill="#36d6ff" stroke="#36d6ff" stroke-width="4"/>
+<g transform="translate(3 3)">
+<path d="M0 0V32L8 25L15 39L22 35L15 22L26 21Z" stroke="#151c26" stroke-width="2" fill="#edf5ff" />
+</g>
+</g>
+<rect x="6" y="270" width="348" height="252" rx="14" fill="#222d3b"/>
+<text x="180" y="494" font-family="Arial, sans-serif" font-weight="bold" font-size="22" text-anchor="middle" fill="#edf5ff">Face  /  Outline</text>
+<g transform="translate(180 371)">
+<path d="M-90 -43L0 0V85L-90 40Z" stroke="#8698af" stroke-width="2" fill="#44556c" />
+<path d="M90 -43L0 0V85L90 40Z" stroke="#8698af" stroke-width="2" fill="#314055" />
+<path d="M0 -81L90 -43L0 0L-90 -43Z" stroke="#ffac53" stroke-width="2" fill="#85664e" />
+<path d="M0 -72L71 -43L0 -9L-71 -43Z" stroke="#36d6ff" stroke-width="4" fill="none" />
+<circle cx="0" cy="-81" r="4" fill="#ffac53" stroke="#151c26" stroke-width="2"/>
+<circle cx="90" cy="-43" r="4" fill="#ffac53" stroke="#151c26" stroke-width="2"/>
+<circle cx="0" cy="0" r="4" fill="#ffac53" stroke="#151c26" stroke-width="2"/>
+<circle cx="-90" cy="-43" r="4" fill="#ffac53" stroke="#151c26" stroke-width="2"/>
+<circle cx="-90" cy="40" r="4" fill="#edf5ff" stroke="#151c26" stroke-width="2"/>
+<circle cx="0" cy="85" r="4" fill="#edf5ff" stroke="#151c26" stroke-width="2"/>
+<circle cx="90" cy="40" r="4" fill="#edf5ff" stroke="#151c26" stroke-width="2"/>
+<g transform="translate(6 -39)">
+<path d="M0 0V32L8 25L15 39L22 35L15 22L26 21Z" stroke="#151c26" stroke-width="2" fill="#edf5ff" />
+</g>
+</g>
+<rect x="366" y="270" width="348" height="252" rx="14" fill="#222d3b"/>
+<text x="540" y="494" font-family="Arial, sans-serif" font-weight="bold" font-size="22" text-anchor="middle" fill="#edf5ff">Edge  /  Outline</text>
+<g transform="translate(540 371)">
+<path d="M-90 -43L0 0V85L-90 40Z" stroke="#8698af" stroke-width="2" fill="#44556c" />
+<path d="M90 -43L0 0V85L90 40Z" stroke="#8698af" stroke-width="2" fill="#314055" />
+<path d="M0 -81L90 -43L0 0L-90 -43Z" stroke="#ffac53" stroke-width="2" fill="#85664e" />
+<path d="M7 -10L79 -45M12 2L84 -32" stroke="#36d6ff" stroke-width="4" fill="none" />
+<circle cx="0" cy="-81" r="4" fill="#ffac53" stroke="#151c26" stroke-width="2"/>
+<circle cx="90" cy="-43" r="4" fill="#ffac53" stroke="#151c26" stroke-width="2"/>
+<circle cx="0" cy="0" r="4" fill="#ffac53" stroke="#151c26" stroke-width="2"/>
+<circle cx="-90" cy="-43" r="4" fill="#ffac53" stroke="#151c26" stroke-width="2"/>
+<circle cx="-90" cy="40" r="4" fill="#edf5ff" stroke="#151c26" stroke-width="2"/>
+<circle cx="0" cy="85" r="4" fill="#edf5ff" stroke="#151c26" stroke-width="2"/>
+<circle cx="90" cy="40" r="4" fill="#edf5ff" stroke="#151c26" stroke-width="2"/>
+<g transform="translate(44 -20)">
+<path d="M0 0V32L8 25L15 39L22 35L15 22L26 21Z" stroke="#151c26" stroke-width="2" fill="#edf5ff" />
+</g>
+</g>
+<rect x="726" y="270" width="348" height="252" rx="14" fill="#222d3b"/>
+<text x="900" y="494" font-family="Arial, sans-serif" font-weight="bold" font-size="22" text-anchor="middle" fill="#edf5ff">Vertex  /  Outline</text>
+<g transform="translate(900 371)">
+<path d="M-90 -43L0 0V85L-90 40Z" stroke="#8698af" stroke-width="2" fill="#44556c" />
+<path d="M90 -43L0 0V85L90 40Z" stroke="#8698af" stroke-width="2" fill="#314055" />
+<path d="M0 -81L90 -43L0 0L-90 -43Z" stroke="#ffac53" stroke-width="2" fill="#85664e" />
+<circle cx="0" cy="-81" r="4" fill="#ffac53" stroke="#151c26" stroke-width="2"/>
+<circle cx="90" cy="-43" r="4" fill="#ffac53" stroke="#151c26" stroke-width="2"/>
+<circle cx="0" cy="0" r="4" fill="#ffac53" stroke="#151c26" stroke-width="2"/>
+<circle cx="-90" cy="-43" r="4" fill="#ffac53" stroke="#151c26" stroke-width="2"/>
+<circle cx="-90" cy="40" r="4" fill="#edf5ff" stroke="#151c26" stroke-width="2"/>
+<circle cx="0" cy="85" r="4" fill="#edf5ff" stroke="#151c26" stroke-width="2"/>
+<circle cx="90" cy="40" r="4" fill="#edf5ff" stroke="#151c26" stroke-width="2"/>
+<circle cx="0" cy="0" r="12" fill="none" stroke="#36d6ff" stroke-width="4"/>
+<g transform="translate(3 3)">
+<path d="M0 0V32L8 25L15 39L22 35L15 22L26 21Z" stroke="#151c26" stroke-width="2" fill="#edf5ff" />
+</g>
+</g>
+</svg>

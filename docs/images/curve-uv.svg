@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="264" viewBox="0 0 1080 264" stroke-linejoin="round" stroke-linecap="round">
+<rect width="1080" height="264" fill="#151c26"/>
+<rect x="6" y="6" width="348" height="252" rx="14" fill="#222d3b"/>
+<text x="180" y="230" font-family="Arial, sans-serif" font-weight="bold" font-size="22" text-anchor="middle" fill="#edf5ff">Control point</text>
+<g transform="translate(180 107)">
+<path d="M-145 52C-74 80 -85 -63 0 -18S83 77 145 -54" stroke="#edf5ff" stroke-width="4" fill="none" />
+<path d="M-85 -63L85 27" stroke="#ffac53" stroke-width="2" fill="none" />
+<path d="M-100 -71L-71 -74L-85 -49Z" stroke="#151c26" stroke-width="2" fill="#ffac53" />
+<path d="M99 35L73 36L85 15Z" stroke="#151c26" stroke-width="2" fill="#ffac53" />
+<circle cx="0" cy="-18" r="10" fill="#36d6ff" stroke="#151c26" stroke-width="2"/>
+<g transform="translate(3 -15)">
+<path d="M0 0V32L8 25L15 39L22 35L15 22L26 21Z" stroke="#151c26" stroke-width="2" fill="#edf5ff" />
+</g>
+</g>
+<rect x="366" y="6" width="348" height="252" rx="14" fill="#222d3b"/>
+<text x="540" y="230" font-family="Arial, sans-serif" font-weight="bold" font-size="22" text-anchor="middle" fill="#edf5ff">B&#233;zier handle</text>
+<g transform="translate(540 107)">
+<path d="M-145 52C-74 80 -85 -63 0 -18S83 77 145 -54" stroke="#edf5ff" stroke-width="4" fill="none" />
+<path d="M-85 -63L85 27" stroke="#ffac53" stroke-width="2" fill="none" />
+<path d="M-100 -71L-71 -74L-85 -49Z" stroke="#151c26" stroke-width="2" fill="#36d6ff" />
+<path d="M99 35L73 36L85 15Z" stroke="#151c26" stroke-width="2" fill="#ffac53" />
+<circle cx="0" cy="-18" r="6" fill="#ffac53" stroke="#151c26" stroke-width="2"/>
+<g transform="translate(-96 -56) rotate(50)">
+<g transform="translate(0 0)">
+<path d="M0 0V32L8 25L15 39L22 35L15 22L26 21Z" stroke="#151c26" stroke-width="2" fill="#edf5ff" />
+</g>
+</g>
+</g>
+<rect x="726" y="6" width="348" height="252" rx="14" fill="#222d3b"/>
+<text x="900" y="230" font-family="Arial, sans-serif" font-weight="bold" font-size="22" text-anchor="middle" fill="#edf5ff">UV face</text>
+<g transform="translate(900 107)">
+<path d="M-128 -80v160" stroke="#37465a" stroke-width="1" fill="none" />
+<path d="M-96 -80v160" stroke="#37465a" stroke-width="1" fill="none" />
+<path d="M-64 -80v160M-128 -64h256" stroke="#37465a" stroke-width="1" fill="none" />
+<path d="M-32 -80v160M-128 -32h256" stroke="#37465a" stroke-width="1" fill="none" />
+<path d="M0 -80v160M-128 0h256" stroke="#37465a" stroke-width="1" fill="none" />
+<path d="M32 -80v160M-128 32h256" stroke="#37465a" stroke-width="1" fill="none" />
+<path d="M64 -80v160M-128 64h256" stroke="#37465a" stroke-width="1" fill="none" />
+<path d="M96 -80v160" stroke="#37465a" stroke-width="1" fill="none" />
+<path d="M128 -80v160" stroke="#37465a" stroke-width="1" fill="none" />
+<path d="M-120 60L-60 -55H60L120 60Z" stroke="#ffac53" stroke-width="2" fill="#414858" />
+<path d="M-60 -55L0 60L60 -55Z" stroke="#36d6ff" stroke-width="4" fill="#248fb2" />
+<circle cx="-120" cy="60" r="5" fill="#ffac53" stroke="#151c26" stroke-width="2"/>
+<circle cx="-60" cy="-55" r="5" fill="#ffac53" stroke="#151c26" stroke-width="2"/>
+<circle cx="0" cy="60" r="5" fill="#ffac53" stroke="#151c26" stroke-width="2"/>
+<circle cx="60" cy="-55" r="5" fill="#ffac53" stroke="#151c26" stroke-width="2"/>
+<circle cx="120" cy="60" r="5" fill="#ffac53" stroke="#151c26" stroke-width="2"/>
+<g transform="translate(0 -12)">
+<path d="M0 0V32L8 25L15 39L22 35L15 22L26 21Z" stroke="#151c26" stroke-width="2" fill="#edf5ff" />
+</g>
+</g>
+</svg>
