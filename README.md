@@ -1,0 +1,97 @@
+# Power Select Plus
+
+**English** | [Русский](README.ru.md)
+
+**Power Select Plus 1.0** is a fork of Power Select by [Seth Fentress](https://www.sethfentress.com/home#3d-and-ui-development), developed for Blender 5.2.5 LTS by [OZazello](https://github.com/OZazello) with **Codex (OpenAI)**.
+
+Select and move objects, mesh vertices, edges, faces and curve points directly under the pointer. Contextual highlighting shows what the next drag will pick up.
+
+![Power Select Plus in Blender](docs/images/power-select-plus.png)
+
+## Download and install
+
+1. Download **[Power_Select_Plus_v1.0.zip](https://github.com/OZazello/Power-Select-Plus/releases/download/v1.0/Power_Select_Plus_v1.0.zip)** from [Releases](https://github.com/OZazello/Power-Select-Plus/releases).
+2. Disable an existing Power Select development build in **Edit → Preferences → Add-ons**, if installed.
+3. Choose **Install from Disk…** in the add-on preferences menu and select the release ZIP.
+4. Enable **Power Select Plus** and choose its tool in the left toolbar of the 3D View or UV Editor. Press **T** to show the toolbar.
+
+Use the installable ZIP attached to the release. To build it from source, see [Development](docs/DEVELOPMENT.md).
+
+This first public release is **1.0**. Earlier development builds used 3.x versions. The internal Blender module remains `power_select` so existing settings can be carried forward without duplicate tools.
+
+## Features
+
+- **Object Mode** — drag the object under the pointer, or the current selection when dragging a selected object.
+- **Edit Mesh** — pick up vertices, edges and faces regardless of the current selection type.
+- **Curves** — highlight control points and visible Bézier handles.
+- **UV Editor** — pick and move UV vertices, edges and faces under the pointer.
+- **Box, lasso and laser selection** — choose the gesture through modifiers and its starting position.
+- **Point insertion** — insert a mesh vertex or a Bézier/Poly curve point with `.` or the panel button.
+- **Hover styles** — solid highlights or outlines that leave Blender's selection colors visible.
+- **F1 reference** — mode-specific shortcuts, grouped actions and miniature panel buttons.
+
+## Controls
+
+**LMB** means the left mouse button. Shift actions follow the **+ / −** panel toggle.
+
+| Action | Input |
+|---|---|
+| Select an element | LMB click |
+| Move the element or selection | LMB drag over an element |
+| Add or remove one element in “+” mode | Shift + LMB click |
+| Remove one element in “−” mode | Shift + LMB click |
+| Box select | LMB drag from empty space |
+| Add/subtract with a box | Shift + LMB drag |
+| Lasso select | Ctrl + LMB drag from empty space |
+| Add/subtract with lasso | Ctrl + Shift + drag from empty space |
+| Laser select | Ctrl + LMB drag over an element |
+| Add/subtract with laser | Ctrl + Shift + drag over an element |
+| Insert a point on an edge or curve | Regular `.` key over an edge or segment |
+| Show/hide the reference | F1 |
+
+Without Shift, box, lasso and laser gestures replace the selection. With Shift, “+” adds and “−” subtracts.
+
+In Edit Mesh, the laser runs Blender's native **Circle Select**. Release LMB, press Esc or RMB to finish the gesture. Use Ctrl+Z to restore the previous selection. During a native circle gesture, the mouse wheel or Numpad + / − changes the radius.
+
+With UV Sync enabled, vertex, edge and face brushing shows a preview while dragging and applies the selection to the mesh on LMB release. Orange marks additions and red marks subtraction. This brush has a 15-pixel radius. Esc or RMB cancels it before applying. UV island selection uses Blender's native tool.
+
+Double-click an object to enter Edit Mode and double-click empty space to return to Object Mode. This is controlled by **Double-click to edit**. Double-click a mesh or curve in Edit Mode to select linked elements. Ctrl+click selects the shortest path in Edit Mesh, Curve and Armature modes.
+
+## Panel and settings
+
+The compact panel sits at the bottom center of the editor.
+
+| Button | Action |
+|---|---|
+| Gear | Open/close settings |
+| Triangles | Enable/disable element highlighting |
+| Shift + / − | Switch between adding and subtracting |
+| Square with a dot | Enable point insertion in Edit Mesh and Edit Curve |
+
+Object Mode shows settings and the Shift toggle.
+
+**Outline highlights** uses rings around points, two side lines along edges and one inset contour inside a face. Blender's native selection color remains visible in the center. Turn it off for solid highlighting.
+
+The settings also expose the highlight color, **Vertex pick distance** and **Edge pick distance**. Within a face, an edge's pickup distance is limited to 20% of the face's local screen width so narrow faces remain selectable.
+
+With point insertion enabled, click an edge or curve segment to insert a point, or drag to insert and immediately move it. One Undo step reverses the insertion and move. Bézier insertion preserves the curve shape and changes the handles of the adjacent control points to **Free**. Open and cyclic Bézier and Poly splines are supported.
+
+## Compatibility and limitations
+
+- Tested in **Blender 5.2.5 LTS on Windows**. Other Blender versions and operating systems have not been independently verified.
+- The **Cross C** system cursor is used on Windows. Other systems use Blender's built-in pointer shapes.
+- Modifier cage highlighting follows **On Cage** when the evaluated coordinates can be mapped to the original topology. Highlighting can be skipped for an intermediate cage in the modifier stack or a topology-changing result.
+- Point insertion on NURBS and surfaces is not implemented.
+- Grease Pencil support requires a separate port to its current API.
+
+## Authors and origin
+
+- **[Seth Fentress](https://www.sethfentress.com/)** — original Power Select author.
+- **[OZazello](https://github.com/OZazello)** — fork development, feature direction, interaction design and testing.
+- **Codex (OpenAI)** — AI-assisted development, debugging, implementation and testing.
+
+See [AUTHORS.md](AUTHORS.md) for the full credits. Original copyright notices are retained. The supplied original archive did not include a license file, so a repository-wide license has not yet been assigned. Asset provenance and the Blender cursor notice are recorded in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## Report an issue
+
+Open an [issue](https://github.com/OZazello/Power-Select-Plus/issues) with your Blender version, operating system, editor mode, UV Sync state and reproduction steps. A small test file without private data helps reproduce the problem.

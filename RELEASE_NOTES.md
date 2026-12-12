@@ -1,0 +1,41 @@
+# Power Select Plus 1.0
+
+**English** | [Русский](#power-select-plus-10--русский)
+
+First public release of Power Select Plus, a fork of Power Select by Seth Fentress, maintained by OZazello with Codex (OpenAI).
+
+- Contextual dragging of mesh vertices, edges and faces.
+- Curve control point and Bézier handle highlighting.
+- Box, lasso and laser selection with Shift add/subtract control.
+- UV editing and an interactive preview for synced UV brush selection.
+- Solid and outline hover styles, including inset face contours.
+- Insert a mesh vertex or a Bézier/Poly curve point with `.`, or use the panel button to insert and drag.
+- Compact viewport controls and a mode-specific F1 shortcut reference.
+
+Tested with Blender 5.2.5 LTS on Windows. The Cross C Windows cursor is included.
+
+Install **Power_Select_Plus_v1.0.zip** through **Edit → Preferences → Add-ons → Install from Disk…**, then choose Power Select Plus in the editor toolbar.
+
+Development builds were numbered 3.x. This first public release uses 1.0. The internal Blender module remains `power_select` to preserve settings and avoid duplicate tools. Disable the previous add-on before installing this ZIP.
+
+Credits and the unresolved original archive license status are documented in [AUTHORS.md](AUTHORS.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## Power Select Plus 1.0 — Русский
+
+Первый публичный выпуск Power Select Plus — форка Power Select от Seth Fentress, который развивает OZazello при участии Codex (OpenAI).
+
+- Перенос вершин, рёбер и граней под курсором.
+- Подсветка точек кривой и ручек Bézier.
+- Рамка, лассо и лазер с переключением добавления/вычитания через Shift.
+- Работа в UV Editor и предпросмотр выделения лазером при UV Sync.
+- Сплошная и контурная подсветка, включая внутренний контур грани.
+- Вставка вершины меша или точки Bézier/Poly по `.`, а также вставка и перенос через кнопку панели.
+- Компактная панель и справка по F1 для текущего режима.
+
+Проверено в Blender 5.2.5 LTS на Windows. В архив включён системный курсор Cross C для Windows.
+
+Установите **Power_Select_Plus_v1.0.zip** через **Edit → Preferences → Add-ons → Install from Disk…** и выберите Power Select Plus в панели инструментов редактора.
+
+Тестовые сборки имели версии 3.x. Первый публичный выпуск обозначен 1.0. Внутреннее имя модуля Blender остаётся `power_select` для переноса настроек. Перед установкой отключите предыдущую сборку.
+
+Авторство и статус непроверенной лицензии исходного архива указаны в [AUTHORS.md](AUTHORS.md) и [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

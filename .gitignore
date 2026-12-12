@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+.venv/
+dist/
+*.zip
+*.blend
+*.blend[0-9]
+blender prj/
+OldCode/
+AGENTS.md
+.agents/
+.codex/
+.aws/
