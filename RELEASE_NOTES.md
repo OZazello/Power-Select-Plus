@@ -1,3 +1,15 @@
+# Power Select Plus 1.0.1
+
+**Auto Merge** is now available in Edit Mesh and Edit Curve. Enable the square with a dot, drag a single vertex or control point onto another in the same object, and release LMB. The target stays in place. Adjust **Vertex Pick Radius** to change the snap distance. **Ctrl+Z** undoes both actions together.
+
+For Bézier and Poly curves, merge adjacent points, close a spline, or join open ends of the same type. Group moves and handle drags skip merging.
+
+**Auto Merge** теперь работает в Edit Mesh и Edit Curve. Включите квадрат с точкой, перетащите одну вершину или точку кривой на другую в том же объекте и отпустите ЛКМ. Целевая точка останется на месте. Радиус задаётся в **Vertex Pick Radius**. Один **Ctrl+Z** отменяет перенос и слияние.
+
+На Bézier и Poly можно объединять соседние точки, замыкать сплайн и соединять открытые концы сплайнов одного типа. При переносе группы и ручек слияние отключено.
+
+[English](https://github.com/OZazello/Power-Select-Plus/blob/v1.0.1/README.md) · [Русский](https://github.com/OZazello/Power-Select-Plus/blob/v1.0.1/README.ru.md)
+
 # Power Select Plus 1.0
 
 **English** | [Русский](#power-select-plus-10--русский)

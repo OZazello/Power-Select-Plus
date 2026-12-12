@@ -90,7 +90,7 @@ class PowerSelectCurveTranslate(Macro):
 classes = (PowerSelectFinishCurveDrag, PowerSelectCurveTranslate)
 
 
-def pick_element(context, xy):
+def pick_element(context, xy, *, merge_source=None):
     region, view = context.region, context.region_data
     radius = context.preferences.addons[
         "power_select"
@@ -105,14 +105,21 @@ def pick_element(context, xy):
         ):
             continue
         for spline_index, spline in enumerate(obj.data.splines):
+            if merge_source and (obj != merge_source.obj or spline.hide):
+                continue
             bezier = spline.type == "BEZIER"
             controls = spline.bezier_points if bezier else spline.points
             for point_index, point in enumerate(controls):
-                if point.hide:
+                if point.hide or (
+                    merge_source
+                    and (spline_index, point_index)
+                    == (merge_source.spline, merge_source.point)
+                ):
                     continue
                 parts = ["co"]
                 if (
-                    bezier
+                    not merge_source
+                    and bezier
                     and display != "NONE"
                     and (
                         display == "ALL"
@@ -194,6 +201,7 @@ draw_handler = None
 def register():
     global draw_handler
     PowerSelectCurveTranslate.define("TRANSFORM_OT_translate")
+    PowerSelectCurveTranslate.define("POWER_SELECT_OT_finish_point_merge")
     PowerSelectCurveTranslate.define("POWER_SELECT_OT_finish_curve_drag")
     if not bpy.app.background:
         draw_handler = bpy.types.SpaceView3D.draw_handler_add(

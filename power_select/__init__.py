@@ -32,6 +32,7 @@ keymap_help = _load_component("code.keymap_help")
 viewport_bar = _load_component("code.viewport_bar")
 mesh_hover = _load_component("code.mesh_hover")
 curve_hover = _load_component("code.curve_hover")
+point_merge = _load_component("code.point_merge")
 curve_insert = _load_component("code.curve_insert")
 edge_insert = _load_component("code.edge_insert")
 uv_hover = _load_component("code.uv_hover")
@@ -48,7 +49,7 @@ bl_info = {
     "author": "Seth Fentress, OZazello, Codex (OpenAI)",
     "doc_url": "https://github.com/OZazello/Power-Select-Plus",
     "tracker_url": "https://github.com/OZazello/Power-Select-Plus/issues",
-    "version": (1, 0, 0),
+    "version": (1, 0, 1),
     "blender": (5, 2, 0),
     "location": "3D View and UV Editor > Toolbar",
     "description": "Select, move and insert mesh and curve points with contextual highlighting",
@@ -71,6 +72,7 @@ def register():
             *addon_preferences.classes,
             *ops.classes,
             *curve_hover.classes,
+            *point_merge.classes,
             *curve_insert.classes,
             *edge_insert.classes,
             *uv_hover.classes,
@@ -84,6 +86,7 @@ def register():
             type=PowerSelectWindowSettings
         )
         mesh_hover.register()
+        point_merge.register()
         curve_hover.register()
         curve_insert.register()
         edge_insert.register()

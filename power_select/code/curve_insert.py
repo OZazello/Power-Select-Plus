@@ -343,4 +343,5 @@ classes = (PowerSelectInsertSplinePoint, PowerSelectInsertAndMoveSplinePoint)
 def register():
     PowerSelectInsertAndMoveSplinePoint.define("POWER_SELECT_OT_insert_spline_point")
     PowerSelectInsertAndMoveSplinePoint.define("TRANSFORM_OT_translate")
+    PowerSelectInsertAndMoveSplinePoint.define("POWER_SELECT_OT_finish_point_merge")
     PowerSelectInsertAndMoveSplinePoint.define("POWER_SELECT_OT_finish_curve_drag")

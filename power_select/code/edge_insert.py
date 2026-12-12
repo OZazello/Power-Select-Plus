@@ -175,3 +175,4 @@ classes = (
 def register():
     PowerSelectInsertAndMoveVertex.define("POWER_SELECT_OT_insert_edge_vertex")
     PowerSelectInsertAndMoveVertex.define("TRANSFORM_OT_translate")
+    PowerSelectInsertAndMoveVertex.define("POWER_SELECT_OT_finish_point_merge")

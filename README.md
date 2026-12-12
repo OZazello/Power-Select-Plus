@@ -2,7 +2,7 @@
 
 **English** | [Русский](README.ru.md)
 
-**Power Select Plus 1.0** is a fork of Power Select by [Seth Fentress](https://www.sethfentress.com/home#3d-and-ui-development), developed for Blender 5.2.5 LTS by [OZazello](https://github.com/OZazello) with **Codex (OpenAI)**.
+**Power Select Plus 1.0.1** is a fork of Power Select by [Seth Fentress](https://www.sethfentress.com/home#3d-and-ui-development), developed for Blender 5.2.5 LTS by [OZazello](https://github.com/OZazello) with **Codex (OpenAI)**.
 
 Select and move objects, mesh vertices, edges, faces and curve points directly under the pointer. Contextual highlighting shows what the next drag will pick up.
 
@@ -10,14 +10,14 @@ Select and move objects, mesh vertices, edges, faces and curve points directly u
 
 ## Download and install
 
-1. Download **[Power_Select_Plus_v1.0.zip](https://github.com/OZazello/Power-Select-Plus/releases/download/v1.0/Power_Select_Plus_v1.0.zip)** from [Releases](https://github.com/OZazello/Power-Select-Plus/releases).
+1. Download **[Power_Select_Plus_v1.0.1.zip](https://github.com/OZazello/Power-Select-Plus/releases/download/v1.0.1/Power_Select_Plus_v1.0.1.zip)** from [Releases](https://github.com/OZazello/Power-Select-Plus/releases).
 2. Disable an existing Power Select development build in **Edit → Preferences → Add-ons**, if installed.
 3. Choose **Install from Disk…** in the add-on preferences menu and select the release ZIP.
 4. Enable **Power Select Plus** and choose its tool in the left toolbar of the 3D View or UV Editor. Press **T** to show the toolbar.
 
 Use the installable ZIP attached to the release. To build it from source, see [Development](docs/DEVELOPMENT.md).
 
-This first public release is **1.0**. Earlier development builds used 3.x versions. The internal Blender module remains `power_select` so existing settings can be carried forward without duplicate tools.
+Public releases began at **1.0**. Earlier development builds used 3.x versions. The internal Blender module remains `power_select`.
 
 ## Features
 
@@ -27,6 +27,7 @@ This first public release is **1.0**. Earlier development builds used 3.x versio
 - **UV Editor** — pick and move UV vertices, edges and faces under the pointer.
 - **Box, lasso and laser selection** — choose the gesture through modifiers and its starting position.
 - **Point insertion** — insert a mesh vertex or a Bézier/Poly curve point with `.` or the panel button.
+- **[Auto Merge](#auto-merge)** — drag a single point onto another to merge them on release.
 - **Hover styles** — solid highlights or outlines that leave Blender's selection colors visible.
 - **F1 reference** — mode-specific shortcuts, grouped actions and miniature panel buttons.
 
@@ -66,7 +67,7 @@ The compact panel sits at the bottom center of the editor.
 | Gear | Open/close settings |
 | Triangles | Enable/disable element highlighting |
 | Shift + / − | Switch between adding and subtracting |
-| Square with a dot | Enable point insertion in Edit Mesh and Edit Curve |
+| Square with a dot | Enable point insertion and Auto Merge in Edit Mesh and Edit Curve |
 
 Object Mode shows settings and the Shift toggle.
 
@@ -75,6 +76,12 @@ Object Mode shows settings and the Shift toggle.
 The settings also expose the highlight color, **Vertex pick distance** and **Edge pick distance**. Within a face, an edge's pickup distance is limited to 20% of the face's local screen width so narrow faces remain selectable.
 
 With point insertion enabled, click an edge or curve segment to insert a point, or drag to insert and immediately move it. One Undo step reverses the insertion and move. Bézier insertion preserves the curve shape and changes the handles of the adjacent control points to **Free**. Open and cyclic Bézier and Poly splines are supported.
+
+### Auto Merge
+
+Enable the **square with a dot**, drag one point close to another in the same object, then release LMB. The target stays in place. **Vertex Pick Radius** sets the pickup distance on screen (8 px by default). **Ctrl+Z** undoes the move and merge in one step.
+
+In Edit Mesh, the two vertices weld together. On Bézier and Poly curves, you can merge neighboring points, close an open spline, or join the ends of two open splines of the same type. Group moves and Bézier handle drags skip Auto Merge.
 
 ## Compatibility and limitations
 

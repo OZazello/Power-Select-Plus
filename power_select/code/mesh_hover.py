@@ -336,7 +336,7 @@ def editable_surfaces(context):
     return meshes
 
 
-def pick_element(context, xy):
+def pick_element(context, xy, *, merge_source=None):
     meshes = editable_surfaces(context)
     pixel = np.asarray(xy)
     scale = context.preferences.system.ui_scale
@@ -361,6 +361,10 @@ def pick_element(context, xy):
             & geom.visible_vertices
             & (np.abs(points - pixel) <= vertex_radius).all(axis=1)
         )
+        if merge_source is not None:
+            if obj != merge_source[0]:
+                continue
+            near[merge_source[1]] = False
         for index in np.flatnonzero(near):
             distance = np.linalg.norm(points[index] - pixel)
             if distance <= vertex_radius:
@@ -381,6 +385,8 @@ def pick_element(context, xy):
                     )
                 )
 
+        if merge_source is not None:
+            continue
         near = (
             valid_edges
             & (lower[0] <= pixel[0] + edge_radius)
@@ -449,6 +455,8 @@ def pick_element(context, xy):
                 edge = distance, screen, hit
                 break
 
+    if merge_source is not None:
+        return None
     origin, direction, front = surface_at(context, xy, meshes)
     if front:
         depth, obj, geom, world, face = front

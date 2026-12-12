@@ -69,6 +69,8 @@ def help_blocks(mode, *, invert_shift, toggle_editmode):
                 HelpRow("Insert / move point on curve", "LMB with point insertion on"),
             )
         )
+    if mode in {"EDIT_MESH", "EDIT_CURVE"}:
+        selection.append(HelpRow("Merge in insertion mode", "Drag point onto point"))
     if mode in {"EDIT_MESH", "EDIT_CURVE", "EDIT_SURFACE", "EDIT_ARMATURE"}:
         context_actions.append(
             HelpRow("Select shortest path", "Ctrl / Ctrl + Shift + click")

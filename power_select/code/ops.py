@@ -174,6 +174,13 @@ class POWERTOOLS_select_move(Operator):
                         )
                         return {"CANCELLED"} if "RUNNING_MODAL" in result else result
                     self.start_mesh_drag(context, event)
+                    if (
+                        self.mesh_pick
+                        and self.mesh_pick.kind == "VERT"
+                        and context.window_manager.power_select.insert_edge_vertex
+                    ):
+                        # The move-and-merge macro owns the entire undo step.
+                        return {"CANCELLED"}
                     return {"FINISHED"}
             return {"RUNNING_MODAL"}
         if self.use_pressure:
@@ -332,6 +339,21 @@ class POWERTOOLS_select_move(Operator):
                 },
                 POWER_SELECT_OT_finish_curve_drag={
                     "clear_handles": mesh_hit.part == "co"
+                },
+                POWER_SELECT_OT_finish_point_merge={"enabled": mesh_hit.part == "co"},
+            )
+        elif (
+            mesh_hit is not None
+            and mesh_hit.kind == "VERT"
+            and context.window_manager.power_select.insert_edge_vertex
+        ):
+            drag_feedback.invoke_drag(
+                context,
+                mesh_hit,
+                bpy.ops.power_select.move_and_merge,
+                TRANSFORM_OT_translate={
+                    "value": current - start,
+                    "release_confirm": True,
                 },
             )
         elif mesh_hit is not None:
