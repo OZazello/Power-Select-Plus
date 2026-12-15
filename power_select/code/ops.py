@@ -1,3 +1,4 @@
+from .. import ADDON_ID
 from functools import partial
 
 import bmesh
@@ -802,7 +803,7 @@ class POWERTOOLS_select_move(Operator):
         wm = context.window_manager
         wm.modal_handler_add(self)
         wprops = wm.power_select
-        prefs = context.preferences.addons["power_select"].preferences
+        prefs = context.preferences.addons[ADDON_ID].preferences
         mode = context.mode
         self.invert_shift = prefs.ps_invert_shift
         self.use_pressure = event.is_tablet

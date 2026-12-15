@@ -1,5 +1,6 @@
 """Insert a point on a Bézier or poly spline in Edit Mode."""
 
+from .. import ADDON_ID
 from typing import NamedTuple
 
 import bpy
@@ -116,7 +117,7 @@ def nearest_on_segment(context, mouse, controls, radius):
 def pick_segment(context, xy):
     if context.mode != "EDIT_CURVE":
         return None
-    prefs = context.preferences.addons["power_select"].preferences
+    prefs = context.preferences.addons[ADDON_ID].preferences
     radius = prefs.ps_edge_pick_radius * context.preferences.system.ui_scale
     mouse = Vector(xy)
     region, view = context.region, context.region_data

@@ -1,23 +1,27 @@
-# Third-party notices
+# Power Select Plus
 
-## Original Power Select
+Copyright (C) 2012 Seth Fentress
+Copyright (C) 2026 OZazello
 
-Original author: Seth Fentress. Copyright (C) 2012 Seth Fentress.
+The add-on is distributed under the GNU General Public License, version 3 or
+(at your option) any later version. See [LICENSE](LICENSE). It is supplied
+without warranty, including any implied warranty of merchantability or fitness
+for a particular purpose.
 
-Author's website: https://www.sethfentress.com/
+Power Select Plus is a modified version of [Power Select 3.7](https://www.sethfentress.com/)
+by Seth Fentress, including his SFU utilities. On 14 December 2026, Seth Fentress
+gave permission to use and distribute the add-on and SFU utilities in response
+to a request covering GPL-3.0-or-later distribution on GitHub and Blender Extensions.
 
-Original download page supplied by the fork maintainer: https://www.sethfentress.com/home#3d-and-ui-development
+Changes by OZazello in 2026 include Blender 5.2 compatibility, hover previews,
+UV and curve editing, point insertion, merging and the extension packaging.
+See [AUTHORS.md](AUTHORS.md) for credits.
 
-This project was developed from a supplied Power Select 3.7 source archive, including its supporting SFU utilities and tool icon. The original archive did not include a license file. A source repository and an explicit license grant for that archive have not been independently verified. This release preserves the existing attribution and does not assign a new license to Seth Fentress's work. Public source availability alone does not grant unrestricted reuse rights.
+## Toolbar icon
 
-## Blender Cross C cursor
-
-Source: https://github.com/blender/blender/blob/main/release/datafiles/cursors/cursor_crossc.svg
-
-The original SVG is included as `power_select/icons/cursor_crossc.svg`. The `.cur` files in the same folder are Windows cursor representations derived from it. `cursor_crossc_brush.cur` adds a brush outline to the same artwork.
-
-Blender distributes its source under the GNU General Public License, with per-file exceptions where stated. These cursor resources have no separate license declaration in the supplied SVG. See Blender's [COPYING](https://github.com/blender/blender/blob/main/COPYING) and the bundled [GPL text](licenses/Blender-GPL.txt).
-
-## Repository license status
-
-No repository-wide license is asserted in this first release while the original Power Select archive's license remains unverified. These notices document provenance and retain existing rights and attribution.
+Seth Fentress created the original Power Select toolbar icon
+(`icons/power_select.power_select.dat`). On 14 December 2026 he gave the
+fork maintainer written permission to use the icon for any purpose,
+including commercial use, and approved publication of the add-on on
+Blender Extensions. The icon is included under that permission.
+The GPL notice above covers the code. Version 1.0.2 uses Blender's built-in cursors.

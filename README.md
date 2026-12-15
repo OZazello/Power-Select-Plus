@@ -2,7 +2,7 @@
 
 **English** | [Русский](README.ru.md)
 
-**Power Select Plus 1.0.1** is a fork of Power Select by [Seth Fentress](https://www.sethfentress.com/home#3d-and-ui-development), developed for Blender 5.2.5 LTS by [OZazello](https://github.com/OZazello) with **Codex (OpenAI)**.
+**Power Select Plus 1.0.2** is a fork of Power Select by [Seth Fentress](https://www.sethfentress.com/home#3d-and-ui-development), developed for Blender 5.2.5 LTS by [OZazello](https://github.com/OZazello) with **Codex (OpenAI)**.
 
 Select and move objects, mesh vertices, edges, faces and curve points directly under the pointer. Contextual highlighting shows what the next drag will pick up.
 
@@ -10,14 +10,14 @@ Select and move objects, mesh vertices, edges, faces and curve points directly u
 
 ## Download and install
 
-1. Download **[Power_Select_Plus_v1.0.1.zip](https://github.com/OZazello/Power-Select-Plus/releases/download/v1.0.1/Power_Select_Plus_v1.0.1.zip)** from [Releases](https://github.com/OZazello/Power-Select-Plus/releases).
-2. Disable an existing Power Select development build in **Edit → Preferences → Add-ons**, if installed.
-3. Choose **Install from Disk…** in the add-on preferences menu and select the release ZIP.
+1. Download **[Power_Select_Plus_v1.0.2.zip](https://github.com/OZazello/Power-Select-Plus/releases/download/v1.0.2/Power_Select_Plus_v1.0.2.zip)** from [Releases](https://github.com/OZazello/Power-Select-Plus/releases).
+2. Disable any earlier Power Select or Power Select Plus installation in **Edit → Preferences → Add-ons**.
+3. Open the top-right menu in **Edit → Preferences → Get Extensions**, choose **Install from Disk…** and select the release ZIP.
 4. Enable **Power Select Plus** and choose its tool in the left toolbar of the 3D View or UV Editor. Press **T** to show the toolbar.
 
 Use the installable ZIP attached to the release. To build it from source, see [Development](docs/DEVELOPMENT.md).
 
-Public releases began at **1.0**. Earlier development builds used 3.x versions. The internal Blender module remains `power_select`.
+Version 1.0.2 uses the Blender Extension format. Note your old preferences before upgrading. The new extension ID is `power_select_plus`, so preferences do not transfer automatically.
 
 ## Features
 
@@ -49,7 +49,7 @@ Drag from empty space to draw a box. Hold **Ctrl** to draw a lasso. Start the sa
 
 ### Insert, move and merge
 
-Hover over an edge and press **Period (.)** to insert a vertex. Drag the new vertex to reshape the mesh. To merge, enable the **square with a dot** in the panel, drag the vertex onto its neighbor and release.
+Hover over an edge. A blue dot marks the insertion point. Press **Period (.)** to insert a vertex. Drag the new vertex to reshape the mesh. To merge, enable the **square with a dot** in the panel, drag the vertex onto its neighbor and release.
 
 ![Insert a vertex on an edge, drag it and use Auto Merge](docs/images/point-editing.svg)
 
@@ -117,7 +117,7 @@ In Edit Mesh, the two vertices weld together. On Bézier and Poly curves, you ca
 ## Compatibility and limitations
 
 - Tested in **Blender 5.2.5 LTS on Windows**. Other Blender versions and operating systems have not been independently verified.
-- The **Cross C** system cursor is used on Windows. Other systems use Blender's built-in pointer shapes.
+- The extension uses the original Power Select toolbar icon and Blender’s built-in cursors.
 - Modifier cage highlighting follows **On Cage** when the evaluated coordinates can be mapped to the original topology. Highlighting can be skipped for an intermediate cage in the modifier stack or a topology-changing result.
 - Point insertion on NURBS and surfaces is not implemented.
 - Grease Pencil support requires a separate port to its current API.
@@ -128,7 +128,7 @@ In Edit Mesh, the two vertices weld together. On Bézier and Poly curves, you ca
 - **[OZazello](https://github.com/OZazello)** — fork development, feature direction, interaction design and testing.
 - **Codex (OpenAI)** — AI-assisted development, debugging, implementation and testing.
 
-See [AUTHORS.md](AUTHORS.md) for the full credits. Original copyright notices are retained. The supplied original archive did not include a license file, so a repository-wide license has not yet been assigned. Asset provenance and the Blender cursor notice are recorded in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+[Credits](AUTHORS.md) · [GPL-3.0-or-later](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
 ## Report an issue
 

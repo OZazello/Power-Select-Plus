@@ -184,36 +184,17 @@ class PreviewCheck:
         cursor = self.module.laser.cursors.get(self.window.as_pointer())
         assert cursor and cursor.mode == mode
         assert (cursor.native_cursor is not None) == over_target
-        if sys.platform == "win32":
-            image = "cross" if bpy.context.mode == "OBJECT" else "brush_preview"
-            self.check_windows_cursor(cursor, image if over_target else None)
+        assert cursor.native_cursor == (self.module.laser.NATIVE_CURSORS[mode] if over_target else None)
         assert tuple(bpy.context.selected_objects) == self.selected
         assert all(
             tuple(getattr(item, field) for field in fields) == values
             for item, fields, values in self.snapshot.values
         ), "Ctrl preview changed selection"
 
-    def check_windows_cursor(self, cursor, image):
-        from ctypes import c_ssize_t, wintypes
-
-        native = self.module.laser.windows_cursor
-        if image is None:
-            assert cursor.custom_window is None and not native.active_windows
-            return
-        hwnd = cursor.custom_window
-        assert hwnd and hwnd in native.active_windows
-        send = native.user32.SendMessageW
-        send.argtypes = (wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM)
-        send.restype = c_ssize_t
-        native.user32.GetCursor.restype = wintypes.HANDLE
-        assert send(hwnd, native.WM_SETCURSOR, hwnd, native.HTCLIENT) == 1
-        assert cursor.image == image
-        assert native.user32.GetCursor() == native.cursor_handles[image]
-
     def check_closed(self):
         assert not self.module.laser.cursors
         assert not self.module.laser_preview.observers
-        assert not self.module.laser.windows_cursor.active_windows
+        assert not self.module.laser.cursors
 
     def check_brush_center(self):
         cursor = self.module.laser.active_cursor(self.window)
@@ -223,8 +204,7 @@ class PreviewCheck:
         )
         image = "brush_preview" if synced_uv else "brush_center"
         assert cursor and cursor.image == image
-        if sys.platform == "win32":
-            self.check_windows_cursor(cursor, image)
+        assert cursor.native_cursor is not None
         if synced_uv:
             stroke = self.module.uv_brush.previews[self.window.as_pointer()]
             assert stroke.batch is not None, (

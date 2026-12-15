@@ -4,6 +4,7 @@ import bpy
 from bl_ui.space_toolsystem_common import ToolSelectPanelHelper
 from bpy.types import WorkSpaceTool
 
+from .. import ADDON_ID
 from . import (
     curve_hover,
     curve_insert,
@@ -14,9 +15,7 @@ from . import (
     viewport_bar,
 )
 
-TOOL_ICON = str(
-    Path(__file__).resolve().parents[1] / "icons" / "power_select.power_select"
-)
+TOOL_ICON = str(Path(__file__).resolve().parents[1] / "icons" / "power_select.power_select")
 
 
 def select_keymap():
@@ -95,7 +94,7 @@ class POWERTOOLS_select_edit_uv(PowerSelectWorkspaceTool):
         if viewport_bar.draw_hover(context, xy):
             return
         if uv_hover.uv_view(context) and context.space_data.overlay.show_overlays:
-            addon = context.preferences.addons.get("power_select")
+            addon = context.preferences.addons.get(ADDON_ID)
             if addon and addon.preferences.ps_show_hover_highlight:
                 uv_hover.draw_hover(
                     context, xy, tuple(addon.preferences.ps_hover_color)
@@ -133,7 +132,7 @@ class POWERTOOLS_select_edit_mesh(PowerSelectWorkspaceTool):
         if viewport_bar.draw_hover(context, xy):
             return
         active_tool = context.workspace.tools.from_space_view3d_mode("EDIT_MESH")
-        addon = context.preferences.addons.get("power_select")
+        addon = context.preferences.addons.get(ADDON_ID)
         if (
             addon
             and addon.preferences.ps_show_hover_highlight
@@ -153,7 +152,7 @@ class POWERTOOLS_select_edit_curve(PowerSelectWorkspaceTool):
             return
         if viewport_bar.draw_hover(context, xy):
             return
-        addon = context.preferences.addons.get("power_select")
+        addon = context.preferences.addons.get(ADDON_ID)
         if (
             addon
             and addon.preferences.ps_show_hover_highlight

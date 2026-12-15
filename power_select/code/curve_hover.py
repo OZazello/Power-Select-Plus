@@ -1,5 +1,6 @@
 """Pick and draw editable curve points and visible Bezier handles."""
 
+from .. import ADDON_ID
 from typing import NamedTuple
 
 import bpy
@@ -92,9 +93,7 @@ classes = (PowerSelectFinishCurveDrag, PowerSelectCurveTranslate)
 
 def pick_element(context, xy, *, merge_source=None):
     region, view = context.region, context.region_data
-    radius = context.preferences.addons[
-        "power_select"
-    ].preferences.ps_vertex_pick_radius
+    radius = context.preferences.addons[ADDON_ID].preferences.ps_vertex_pick_radius
     radius *= context.preferences.system.ui_scale
     mouse = Vector(xy)
     candidates = []
@@ -184,7 +183,7 @@ def draw_drag_highlight():
     hit = highlight.hit
     if not isinstance(hit, CurveHit) or hit.obj not in context.objects_in_mode:
         return
-    addon = context.preferences.addons.get("power_select")
+    addon = context.preferences.addons.get(ADDON_ID)
     tool = context.workspace.tools.from_space_view3d_mode(context.mode)
     if (
         addon

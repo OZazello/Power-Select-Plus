@@ -5,8 +5,6 @@ import bpy
 from bpy.app.handlers import persistent
 from mathutils import Vector
 
-from . import windows_cursor
-
 NATIVE_CURSORS = {"SET": "CROSSHAIR", "ADD": "COPY", "SUB": "ZOOM_OUT"}
 MESH_SEQUENCES = {
     bmesh.types.BMVert: "verts",
@@ -163,30 +161,18 @@ class LaserCursor:
         self.mode = mode
         self.image = image
         self.native_cursor = None
-        self.custom_window = None
 
     def update(self, over_target):
-        if over_target and self.custom_window is not None:
-            return
         shape = NATIVE_CURSORS[self.mode] if over_target else None
         if shape == self.native_cursor:
             return
         if shape is None:
             self.close()
         else:
-            self.clear_custom()
             self.window.cursor_modal_set(shape)
             self.native_cursor = shape
-            if not bpy.app.background:
-                self.custom_window = windows_cursor.show(self.image)
-
-    def clear_custom(self):
-        if self.custom_window is not None:
-            windows_cursor.hide(self.custom_window)
-            self.custom_window = None
 
     def close(self):
-        self.clear_custom()
         if self.native_cursor is not None:
             self.window.cursor_modal_restore()
             self.native_cursor = None
@@ -234,6 +220,5 @@ def register():
 
 def unregister():
     reset()
-    windows_cursor.release()
     if reset in bpy.app.handlers.load_pre:
         bpy.app.handlers.load_pre.remove(reset)

@@ -8,4 +8,4 @@ Power Select Plus is a fork of Power Select. The original source supplied for th
 
 The original archive was obtained from the author's [3D and UI development page](https://www.sethfentress.com/home#3d-and-ui-development).
 
-The Cross C cursor artwork comes from Blender. See [third-party notices](THIRD_PARTY_NOTICES.md) for asset provenance and licensing information.
+Power Select Plus is released under GPL-3.0-or-later. See [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md).

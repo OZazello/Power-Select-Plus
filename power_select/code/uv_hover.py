@@ -1,3 +1,4 @@
+from .. import ADDON_ID
 from typing import NamedTuple
 
 import bmesh
@@ -271,7 +272,7 @@ def pick_element(context, xy, *, prefer_face=False, cached_only=False):
     if not all(extent):
         return None
     scale = np.asarray((region.width, region.height)) / extent
-    prefs = context.preferences.addons["power_select"].preferences
+    prefs = context.preferences.addons[ADDON_ID].preferences
     ui_scale = context.preferences.system.ui_scale
     vertex_radius = prefs.ps_vertex_pick_radius * ui_scale
     edge_radius = prefs.ps_edge_pick_radius * ui_scale
@@ -513,7 +514,7 @@ def draw_drag_highlight():
     ):
         return
     tool = context.workspace.tools.from_space_image_mode("UV")
-    addon = context.preferences.addons.get("power_select")
+    addon = context.preferences.addons.get(ADDON_ID)
     if (
         addon
         and addon.preferences.ps_show_hover_highlight

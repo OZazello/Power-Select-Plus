@@ -1,5 +1,6 @@
 """Compact Power Select controls and their per-viewport settings drawer."""
 
+from .. import ADDON_ID
 from math import cos, pi, sin
 from typing import NamedTuple
 
@@ -86,7 +87,7 @@ def layout_for(context):
     area, region = context.area, context.region
     if not area or not region or region.type != "WINDOW":
         return None
-    addon = context.preferences.addons.get("power_select")
+    addon = context.preferences.addons.get(ADDON_ID)
     if not addon:
         return None
     if area.type == "VIEW_3D":
@@ -335,7 +336,7 @@ def draw_bar():
             rounded_shape(
                 shader, layout.drawer.inset(layout.scale), 6 * layout.scale, PANEL
             )
-            prefs = context.preferences.addons["power_select"].preferences
+            prefs = context.preferences.addons[ADDON_ID].preferences
             for field, rect in layout.fields:
                 label = (EDIT_FIELDS | BOOLEAN_FIELDS)[field]
                 text(
@@ -412,7 +413,7 @@ class PowerSelectEditOption(Operator):
         return context.window_manager.invoke_popup(self, width=250)
 
     def draw(self, context):
-        prefs = context.preferences.addons["power_select"].preferences
+        prefs = context.preferences.addons[ADDON_ID].preferences
         self.layout.prop(prefs, self.field)
 
 
@@ -421,7 +422,7 @@ def handle_click(context, event, *, activate):
     if layout is None:
         return False
     x, y = event.mouse_region_x, event.mouse_region_y
-    prefs = context.preferences.addons["power_select"].preferences
+    prefs = context.preferences.addons[ADDON_ID].preferences
     if layout.drawer and layout.drawer.contains(x, y):
         if activate:
             target = next(

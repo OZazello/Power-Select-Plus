@@ -1,3 +1,4 @@
+from .. import ADDON_ID
 from typing import NamedTuple
 
 import bmesh
@@ -340,7 +341,7 @@ def pick_element(context, xy, *, merge_source=None):
     meshes = editable_surfaces(context)
     pixel = np.asarray(xy)
     scale = context.preferences.system.ui_scale
-    prefs = context.preferences.addons["power_select"].preferences
+    prefs = context.preferences.addons[ADDON_ID].preferences
     vertex_radius = prefs.ps_vertex_pick_radius * scale
     edge_radius = prefs.ps_edge_pick_radius * scale
     shading = context.space_data.shading
@@ -519,7 +520,7 @@ def draw_drag_highlight():
     if hit is None or hit.obj not in context.objects_in_mode:
         return
     tool = context.workspace.tools.from_space_view3d_mode("EDIT_MESH")
-    addon = context.preferences.addons.get("power_select")
+    addon = context.preferences.addons.get(ADDON_ID)
     if (
         addon
         and addon.preferences.ps_show_hover_highlight
@@ -539,9 +540,20 @@ def draw_hover(context, xy, color):
     ):
         return
     region = context.region
-    hit = pick_element(context, (xy[0] - region.x, xy[1] - region.y))
+    local = (xy[0] - region.x, xy[1] - region.y)
+    hit = pick_element(context, local)
     if hit is not None:
         draw_element(context, hit.kind, hit.points, color, (region.x, region.y))
+        if hit.kind == "EDGE":
+            # Import here because edge_insert also uses MeshHit.
+            from . import edge_insert
+
+            target = edge_insert.from_hit(context, hit, local)
+            if target is not None:
+                draw_element(
+                    context, "INSERT", (target.position,), (0.05, 0.39, 1.0),
+                    (region.x, region.y),
+                )
 
 
 def draw_element(context, kind, world_points, color, offset=(0, 0)):

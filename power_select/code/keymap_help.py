@@ -1,5 +1,6 @@
 """Context-sensitive shortcut reference for the active Power Select tool."""
 
+from .. import ADDON_ID
 from typing import NamedTuple
 
 import blf
@@ -135,7 +136,7 @@ def help_blocks(mode, *, invert_shift, toggle_editmode):
 
 
 def draw(context, bar_layout, draw_mini_button):
-    prefs = context.preferences.addons["power_select"].preferences
+    prefs = context.preferences.addons[ADDON_ID].preferences
     if not prefs.ps_show_keymap_help:
         return
     mode = "UV" if context.area.type == "IMAGE_EDITOR" else context.mode
@@ -218,7 +219,7 @@ class PowerSelectToggleHelp(Operator):
     bl_description = "Show or hide the shortcut reference in the active editor"
 
     def execute(self, context):
-        prefs = context.preferences.addons["power_select"].preferences
+        prefs = context.preferences.addons[ADDON_ID].preferences
         prefs.ps_show_keymap_help = not prefs.ps_show_keymap_help
         for window in context.window_manager.windows:
             for area in window.screen.areas:

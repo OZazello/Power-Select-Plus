@@ -13,6 +13,10 @@ from bpy.props import BoolProperty, PointerProperty, StringProperty
 from bpy.types import PropertyGroup
 
 
+ADDON_ID = __package__
+IS_EXTENSION = ADDON_ID.startswith("bl_ext.")
+
+
 def _load_component(name):
     # Blender keeps submodules cached after updating or failing to enable the add-on.
     # Resolve them by qualified name because old versions exported a "preferences" object.
@@ -26,7 +30,6 @@ _load_component("modules.sfu")
 _load_component("code.outline_geometry")
 _load_component("code.drag_feedback")
 _load_component("code.pick_width")
-_load_component("code.windows_cursor")
 laser = _load_component("code.laser")
 keymap_help = _load_component("code.keymap_help")
 viewport_bar = _load_component("code.viewport_bar")
@@ -49,7 +52,7 @@ bl_info = {
     "author": "Seth Fentress, OZazello, Codex (OpenAI)",
     "doc_url": "https://github.com/OZazello/Power-Select-Plus",
     "tracker_url": "https://github.com/OZazello/Power-Select-Plus/issues",
-    "version": (1, 0, 1),
+    "version": (1, 0, 2),
     "blender": (5, 2, 0),
     "location": "3D View and UV Editor > Toolbar",
     "description": "Select, move and insert mesh and curve points with contextual highlighting",
@@ -66,6 +69,8 @@ registered_classes = []
 
 
 def register():
+    if hasattr(bpy.types.WindowManager, "power_select"):
+        raise RuntimeError("Disable the other Power Select installation before enabling this one")
     try:
         for cls in (
             PowerSelectWindowSettings,

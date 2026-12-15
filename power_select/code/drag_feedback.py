@@ -1,3 +1,4 @@
+from .. import ADDON_ID
 from math import cos, sin, tau
 from typing import NamedTuple
 
@@ -109,9 +110,7 @@ def draw_element(context, kind, points, color):
     try:
         if (
             kind in {"VERT", "EDGE", "FACE"}
-            and context.preferences.addons[
-                "power_select"
-            ].preferences.ps_outline_highlight
+            and context.preferences.addons[ADDON_ID].preferences.ps_outline_highlight
         ):
             draw_outline(context, kind, points, color, scale)
             return
@@ -126,17 +125,21 @@ def draw_element(context, kind, points, color):
             shader.uniform_float("color", (*color, 1.0))
             batch_for_shader(shader, "TRIS", {"pos": triangle}).draw(shader)
             return
-        if kind == "VERT":
-            rim = [
-                points[0] + Vector((cos(i * tau / 16), sin(i * tau / 16))) * 5 * scale
-                for i in range(16)
-            ]
+        if kind in {"VERT", "INSERT"}:
             shader = gpu.shader.from_builtin("UNIFORM_COLOR")
             shader.bind()
-            shader.uniform_float("color", (*color, 1.0))
-            batch_for_shader(
-                shader, "TRI_FAN", {"pos": [points[0], *rim, rim[0]]}
-            ).draw(shader)
+            layers = [(5, color)]
+            if kind == "INSERT":
+                layers.insert(0, (6.5, (0.02, 0.06, 0.15)))
+            for radius, rgb in layers:
+                rim = [
+                    points[0] + Vector((cos(i * tau / 20), sin(i * tau / 20))) * radius * scale
+                    for i in range(20)
+                ]
+                shader.uniform_float("color", (*rgb, 1.0))
+                batch_for_shader(
+                    shader, "TRI_FAN", {"pos": [points[0], *rim, rim[0]]}
+                ).draw(shader)
             return
         if kind == "FACE":
             triangles = tessellate_polygon([[point.to_3d() for point in points]])

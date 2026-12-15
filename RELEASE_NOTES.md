@@ -1,3 +1,17 @@
+# Power Select Plus 1.0.2
+
+**New in Edit Mesh** — hover over an edge to see a blue dot where the next vertex will be inserted. Press **Period (.)** to insert it.
+
+Power Select Plus is now a Blender Extension. One ZIP works for installation from disk and submission to Blender Extensions. The extension uses the original Power Select toolbar icon and Blender's built-in cursors on all systems. Tested with Blender 5.2.5 LTS on Windows.
+
+**Upgrading from 1.0.1 or earlier** — note your settings and disable the old add-on first. Open **Edit → Preferences → Get Extensions → Install from Disk…** and select **Power_Select_Plus_v1.0.2.zip**. Preferences do not migrate automatically.
+
+**Новое в Edit Mesh** — при наведении на ребро синяя точка показывает место вставки вершины. Нажмите **точку (.)**, чтобы добавить её.
+
+Power Select Plus теперь устанавливается как Blender Extension. В расширении используются стандартные курсоры Blender и исходный значок Power Select. Проверено в Blender 5.2.5 LTS на Windows.
+
+**При переходе с 1.0.1 и более ранних версий** запишите свои настройки и отключите старый аддон. Установите **Power_Select_Plus_v1.0.2.zip** через меню **Edit → Preferences → Get Extensions → Install from Disk…**. Настройки автоматически не переносятся.
+
 # Power Select Plus 1.0.1
 
 **Auto Merge** is now available in Edit Mesh and Edit Curve. Enable the square with a dot, drag a single vertex or control point onto another in the same object, and release LMB. The target stays in place. Adjust **Vertex Pick Radius** to change the snap distance. **Ctrl+Z** undoes both actions together.

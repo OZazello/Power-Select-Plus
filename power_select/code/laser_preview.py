@@ -1,5 +1,6 @@
 """Pass-through Ctrl observer for the laser cursor before a mouse gesture."""
 
+from .. import ADDON_ID
 import bpy
 from bpy.app.handlers import persistent
 from bpy.types import Operator
@@ -71,7 +72,7 @@ class PreviewState:
         ):
             self.close(context.window)
             return
-        prefs = context.preferences.addons["power_select"].preferences
+        prefs = context.preferences.addons[ADDON_ID].preferences
         mode = ("SUB" if prefs.ps_invert_shift else "ADD") if event.shift else "SET"
         if cursor is None:
             image = "cross" if context.mode == "OBJECT" else "brush_preview"
