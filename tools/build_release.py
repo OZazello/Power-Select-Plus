@@ -16,7 +16,7 @@ def build():
     target = ROOT / "dist" / f"Power_Select_Plus_v{version}.zip"
     target.parent.mkdir(exist_ok=True)
     files = {"blender_manifest.toml": manifest}
-    for name in ("LICENSE", "AUTHORS.md", "THIRD_PARTY_NOTICES.md"):
+    for name in ("LICENSE", "AUTHORS.md", "THIRD_PARTY_NOTICES.md", "licenses/CC0-1.0.txt"):
         files[name] = (ROOT / name).read_bytes()
     for path in sorted(PACKAGE.rglob("*.py")):
         name = path.relative_to(PACKAGE).as_posix()

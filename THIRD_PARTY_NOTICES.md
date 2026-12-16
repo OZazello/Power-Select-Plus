@@ -3,7 +3,7 @@
 Copyright (C) 2012 Seth Fentress
 Copyright (C) 2026 OZazello
 
-The add-on is distributed under the GNU General Public License, version 3 or
+The add-on code is distributed under the GNU General Public License, version 3 or
 (at your option) any later version. See [LICENSE](LICENSE). It is supplied
 without warranty, including any implied warranty of merchantability or fitness
 for a particular purpose.
@@ -19,9 +19,12 @@ See [AUTHORS.md](AUTHORS.md) for credits.
 
 ## Toolbar icon
 
-Seth Fentress created the original Power Select toolbar icon
-(`icons/power_select.power_select.dat`). On 14 December 2026 he gave the
-fork maintainer written permission to use the icon for any purpose,
-including commercial use, and approved publication of the add-on on
-Blender Extensions. The icon is included under that permission.
-The GPL notice above covers the code. Version 1.0.2 uses Blender's built-in cursors.
+Seth Fentress created the original Power Select toolbar icon. On 16 December
+2026 he expressly authorized its release under the [CC0 1.0 Universal Public
+Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).
+
+The dedication applies to `icons/power_select.power_select.dat` in the
+extension ZIP (`power_select/icons/power_select.power_select.dat` in the
+repository). See the [full CC0 text](licenses/CC0-1.0.txt).
+
+SPDX-License-Identifier: CC0-1.0

@@ -1,3 +1,9 @@
+# Power Select Plus 1.0.3
+
+Seth Fentress confirmed CC0 1.0 for the original toolbar icon. The extension includes the CC0 text and updated credits. The code remains GPL-3.0-or-later.
+
+Сет Фентресс подтвердил CC0 1.0 для оригинальной иконки. В архив расширения добавлен текст CC0, обновлены сведения об авторстве. Код по-прежнему распространяется под GPL-3.0-or-later.
+
 # Power Select Plus 1.0.2
 
 **New in Edit Mesh** — hover over an edge to see a blue dot where the next vertex will be inserted. Press **Period (.)** to insert it.

@@ -1,6 +1,6 @@
 schema_version = "1.0.0"
 id = "power_select_plus"
-version = "1.0.2"
+version = "1.0.3"
 name = "Power Select Plus"
 tagline = "Select and drag mesh, curve and UV elements with hover previews"
 maintainer = "OZazello"
@@ -8,5 +8,6 @@ type = "add-on"
 website = "https://github.com/OZazello/Power-Select-Plus"
 tags = ["3D View", "Mesh", "UV"]
 blender_version_min = "5.2.0"
+# Add-on code. The bundled toolbar icon is CC0-1.0 (see THIRD_PARTY_NOTICES.md).
 license = ["SPDX:GPL-3.0-or-later"]
 copyright = ["2012 Seth Fentress", "2026 OZazello"]

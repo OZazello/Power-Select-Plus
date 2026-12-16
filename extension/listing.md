@@ -24,3 +24,5 @@ Press **F1** to show or hide shortcuts for the current mode. Use the gear menu t
 Tested on Blender 5.2.5 LTS for Windows. Disable any other Power Select installation before enabling this extension. This edition uses the original Power Select toolbar icon and Blender's built-in cursors. Insertion on NURBS and surfaces is unsupported. Modifier cage highlighting depends on a valid mapping back to the original mesh.
 
 Power Select Plus is an independent fork of [Power Select by Seth Fentress](https://www.sethfentress.com/), maintained by [OZazello](https://github.com/OZazello/Power-Select-Plus) with AI-assisted development using OpenAI Codex.
+
+The add-on code is licensed under GPL-3.0-or-later. Seth Fentress's original toolbar icon is included under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
