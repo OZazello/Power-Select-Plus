@@ -1,3 +1,9 @@
+# Power Select Plus 1.0.5
+
+The insertion marker on mesh edges now appears only when point insertion is enabled. Normal dragging keeps the edge highlight without the marker.
+
+Маркер на ребре появляется только в режиме добавления точек. При обычном перетаскивании остаётся подсветка ребра без кружка.
+
 # Power Select Plus 1.0.4
 
 Replaced the custom module loader with standard Python imports. Viewport and UV draw handlers now run only while Power Select Plus is active in the corresponding editor. Switching tools, closing editors or disabling the extension releases the handlers.

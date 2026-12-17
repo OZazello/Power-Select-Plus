@@ -2,7 +2,7 @@
 
 [English](README.md) | **Русский**
 
-**Power Select Plus 1.0.4** — форк Power Select от [Seth Fentress](https://www.sethfentress.com/home#3d-and-ui-development) для Blender 5.2.5 LTS. Развитие форка ведёт [OZazello](https://github.com/OZazello) при участии **Codex (OpenAI)**.
+**Power Select Plus 1.0.5** — форк Power Select от [Seth Fentress](https://www.sethfentress.com/home#3d-and-ui-development) для Blender 5.2.5 LTS. Развитие форка ведёт [OZazello](https://github.com/OZazello) при участии **Codex (OpenAI)**.
 
 Выбирайте и перемещайте объекты, вершины, рёбра, грани и точки кривых прямо под курсором. Подсветка заранее показывает элемент, который будет подхвачен.
 
@@ -10,7 +10,7 @@
 
 ## Скачать и установить
 
-1. Скачайте **[Power_Select_Plus_v1.0.4.zip](https://github.com/OZazello/Power-Select-Plus/releases/download/v1.0.4/Power_Select_Plus_v1.0.4.zip)** со [страницы релизов](https://github.com/OZazello/Power-Select-Plus/releases).
+1. Скачайте **[Power_Select_Plus_v1.0.5.zip](https://github.com/OZazello/Power-Select-Plus/releases/download/v1.0.5/Power_Select_Plus_v1.0.5.zip)** со [страницы релизов](https://github.com/OZazello/Power-Select-Plus/releases).
 2. Отключите прежнюю сборку Power Select в **Edit → Preferences → Add-ons**, если она установлена.
 3. В **Edit → Preferences → Get Extensions** откройте меню справа вверху и выберите **Install from Disk…**. Укажите ZIP из релиза.
 4. Включите **Power Select Plus** и выберите одноимённый инструмент на левой панели 3D View или UV Editor. Клавиша **T** открывает панель.

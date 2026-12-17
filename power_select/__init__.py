@@ -24,7 +24,7 @@ bl_info = {
     "author": "Seth Fentress, OZazello, Codex (OpenAI)",
     "doc_url": "https://github.com/OZazello/Power-Select-Plus",
     "tracker_url": "https://github.com/OZazello/Power-Select-Plus/issues",
-    "version": (1, 0, 4),
+    "version": (1, 0, 5),
     "blender": (5, 2, 0),
     "location": "3D View and UV Editor > Toolbar",
     "description": "Select, move and insert mesh and curve points with contextual highlighting",

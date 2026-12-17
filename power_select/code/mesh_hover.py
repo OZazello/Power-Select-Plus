@@ -534,7 +534,7 @@ def draw_hover(context, xy, color):
     hit = pick_element(context, local)
     if hit is not None:
         draw_element(context, hit.kind, hit.points, color, (region.x, region.y))
-        if hit.kind == "EDGE":
+        if hit.kind == "EDGE" and context.window_manager.power_select.insert_edge_vertex:
             # Import here because edge_insert also uses MeshHit.
             from . import edge_insert
 
