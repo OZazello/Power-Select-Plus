@@ -2,7 +2,7 @@
 
 **English** | [Русский](README.ru.md)
 
-**Power Select Plus 1.0.3** is a fork of Power Select by [Seth Fentress](https://www.sethfentress.com/home#3d-and-ui-development), developed for Blender 5.2.5 LTS by [OZazello](https://github.com/OZazello) with **Codex (OpenAI)**.
+**Power Select Plus 1.0.4** is a fork of Power Select by [Seth Fentress](https://www.sethfentress.com/home#3d-and-ui-development), developed for Blender 5.2.5 LTS by [OZazello](https://github.com/OZazello) with **Codex (OpenAI)**.
 
 Select and move objects, mesh vertices, edges, faces and curve points directly under the pointer. Contextual highlighting shows what the next drag will pick up.
 
@@ -10,7 +10,7 @@ Select and move objects, mesh vertices, edges, faces and curve points directly u
 
 ## Download and install
 
-1. Download **[Power_Select_Plus_v1.0.3.zip](https://github.com/OZazello/Power-Select-Plus/releases/download/v1.0.3/Power_Select_Plus_v1.0.3.zip)** from [Releases](https://github.com/OZazello/Power-Select-Plus/releases).
+1. Download **[Power_Select_Plus_v1.0.4.zip](https://github.com/OZazello/Power-Select-Plus/releases/download/v1.0.4/Power_Select_Plus_v1.0.4.zip)** from [Releases](https://github.com/OZazello/Power-Select-Plus/releases).
 2. Disable any earlier Power Select or Power Select Plus installation in **Edit → Preferences → Add-ons**.
 3. Open the top-right menu in **Edit → Preferences → Get Extensions**, choose **Install from Disk…** and select the release ZIP.
 4. Enable **Power Select Plus** and choose its tool in the left toolbar of the 3D View or UV Editor. Press **T** to show the toolbar.

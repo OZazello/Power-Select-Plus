@@ -1,6 +1,6 @@
 """Insert a point on a Bézier or poly spline in Edit Mode."""
 
-from .. import ADDON_ID
+from ..preferences import ADDON_ID
 from typing import NamedTuple
 
 import bpy

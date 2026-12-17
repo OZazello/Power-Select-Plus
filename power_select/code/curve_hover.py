@@ -1,6 +1,6 @@
 """Pick and draw editable curve points and visible Bezier handles."""
 
-from .. import ADDON_ID
+from ..preferences import ADDON_ID
 from typing import NamedTuple
 
 import bpy
@@ -194,22 +194,9 @@ def draw_drag_highlight():
         draw_hit(context, hit, tuple(addon.preferences.ps_hover_color))
 
 
-draw_handler = None
 
 
 def register():
-    global draw_handler
     PowerSelectCurveTranslate.define("TRANSFORM_OT_translate")
     PowerSelectCurveTranslate.define("POWER_SELECT_OT_finish_point_merge")
     PowerSelectCurveTranslate.define("POWER_SELECT_OT_finish_curve_drag")
-    if not bpy.app.background:
-        draw_handler = bpy.types.SpaceView3D.draw_handler_add(
-            draw_drag_highlight, (), "WINDOW", "POST_PIXEL"
-        )
-
-
-def unregister():
-    global draw_handler
-    if draw_handler is not None:
-        bpy.types.SpaceView3D.draw_handler_remove(draw_handler, "WINDOW")
-        draw_handler = None

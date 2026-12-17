@@ -1,4 +1,4 @@
-from .. import ADDON_ID
+from ..preferences import ADDON_ID
 from functools import partial
 
 import bmesh

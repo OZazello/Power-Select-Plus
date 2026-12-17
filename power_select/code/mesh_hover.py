@@ -1,4 +1,4 @@
-from .. import ADDON_ID
+from ..preferences import ADDON_ID
 from typing import NamedTuple
 
 import bmesh
@@ -118,7 +118,6 @@ def visible_elements(mesh, kind, elements):
 geometry_cache = {}
 cage_cache = {}
 surface_cache = {}
-drag_draw_handler = None
 
 
 @persistent
@@ -138,20 +137,11 @@ def geometry_updated(scene, depsgraph):
 
 
 def register():
-    global drag_draw_handler
     bpy.app.handlers.depsgraph_update_post.append(geometry_updated)
     bpy.app.handlers.load_pre.append(reset_hover_state)
-    if not bpy.app.background:
-        drag_draw_handler = bpy.types.SpaceView3D.draw_handler_add(
-            draw_drag_highlight, (), "WINDOW", "POST_PIXEL"
-        )
 
 
 def unregister():
-    global drag_draw_handler
-    if drag_draw_handler is not None:
-        bpy.types.SpaceView3D.draw_handler_remove(drag_draw_handler, "WINDOW")
-        drag_draw_handler = None
     for handlers, callback in (
         (bpy.app.handlers.depsgraph_update_post, geometry_updated),
         (bpy.app.handlers.load_pre, reset_hover_state),

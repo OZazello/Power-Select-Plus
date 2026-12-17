@@ -1,6 +1,6 @@
 """Pass-through Ctrl observer for the laser cursor before a mouse gesture."""
 
-from .. import ADDON_ID
+from ..preferences import ADDON_ID
 import bpy
 from bpy.app.handlers import persistent
 from bpy.types import Operator

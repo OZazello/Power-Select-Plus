@@ -1,6 +1,6 @@
 schema_version = "1.0.0"
 id = "power_select_plus"
-version = "1.0.3"
+version = "1.0.4"
 name = "Power Select Plus"
 tagline = "Select and drag mesh, curve and UV elements with hover previews"
 maintainer = "OZazello"

@@ -16,7 +16,6 @@ from . import uv_hover
 
 PREVIEW_INTERVAL = 0.05
 previews = {}
-draw_handler = None
 
 
 def samples(points, radius):
@@ -297,19 +296,10 @@ def reset_previews(*args):
 
 
 def register():
-    global draw_handler
     bpy.app.handlers.load_pre.append(reset_previews)
-    if not bpy.app.background:
-        draw_handler = bpy.types.SpaceImageEditor.draw_handler_add(
-            draw_preview, (), "WINDOW", "POST_PIXEL"
-        )
 
 
 def unregister():
-    global draw_handler
     reset_previews()
-    if draw_handler is not None:
-        bpy.types.SpaceImageEditor.draw_handler_remove(draw_handler, "WINDOW")
-        draw_handler = None
     if reset_previews in bpy.app.handlers.load_pre:
         bpy.app.handlers.load_pre.remove(reset_previews)

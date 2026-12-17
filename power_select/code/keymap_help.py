@@ -1,6 +1,6 @@
 """Context-sensitive shortcut reference for the active Power Select tool."""
 
-from .. import ADDON_ID
+from ..preferences import ADDON_ID
 from typing import NamedTuple
 
 import blf

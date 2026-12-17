@@ -1,6 +1,6 @@
 """Compact Power Select controls and their per-viewport settings drawer."""
 
-from .. import ADDON_ID
+from ..preferences import ADDON_ID
 from math import cos, pi, sin
 from typing import NamedTuple
 
@@ -37,7 +37,6 @@ BOOLEAN_FIELDS = {
     "ps_disable_face_highlight": "Hide face fill in material view",
 }
 settings_regions = set()
-draw_handlers = []
 
 
 class Rectangle(NamedTuple):
@@ -466,16 +465,9 @@ classes = (PowerSelectEditOption,)
 
 def register():
     bpy.app.handlers.load_pre.append(reset_regions)
-    if not bpy.app.background:
-        for space in (bpy.types.SpaceView3D, bpy.types.SpaceImageEditor):
-            handler = space.draw_handler_add(draw_bar, (), "WINDOW", "POST_PIXEL")
-            draw_handlers.append((space, handler))
 
 
 def unregister():
-    while draw_handlers:
-        space, handler = draw_handlers.pop()
-        space.draw_handler_remove(handler, "WINDOW")
     if reset_regions in bpy.app.handlers.load_pre:
         bpy.app.handlers.load_pre.remove(reset_regions)
     reset_regions()

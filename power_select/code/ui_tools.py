@@ -4,13 +4,14 @@ import bpy
 from bl_ui.space_toolsystem_common import ToolSelectPanelHelper
 from bpy.types import WorkSpaceTool
 
-from .. import ADDON_ID
+from ..preferences import ADDON_ID
 from . import (
     curve_hover,
     curve_insert,
     laser,
     laser_preview,
     mesh_hover,
+    overlays,
     uv_hover,
     viewport_bar,
 )
@@ -71,6 +72,7 @@ class PowerSelectWorkspaceTool(WorkSpaceTool):
     bl_keymap = select_keymap()
 
     def draw_cursor(context, tool, xy):
+        overlays.request(bpy.context)
         if laser.cursor_active(bpy.context):
             return
         viewport_bar.draw_hover(bpy.context, xy)
@@ -85,6 +87,7 @@ class POWERTOOLS_select_edit_uv(PowerSelectWorkspaceTool):
     )
 
     def draw_cursor(context, tool, xy):
+        overlays.request(bpy.context)
         context = bpy.context
         if (
             laser.cursor_active(context)
@@ -117,6 +120,7 @@ class POWERTOOLS_select_edit_mesh(PowerSelectWorkspaceTool):
     )
 
     def draw_cursor(context, tool, xy):
+        overlays.request(bpy.context)
         context = bpy.context
         if (
             laser.cursor_active(context)
@@ -147,6 +151,7 @@ class POWERTOOLS_select_edit_curve(PowerSelectWorkspaceTool):
     bl_keymap = POWERTOOLS_select_edit_mesh.bl_keymap
 
     def draw_cursor(context, tool, xy):
+        overlays.request(bpy.context)
         context = bpy.context
         if laser.cursor_active(context):
             return

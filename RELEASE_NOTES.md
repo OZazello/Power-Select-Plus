@@ -1,3 +1,9 @@
+# Power Select Plus 1.0.4
+
+Replaced the custom module loader with standard Python imports. Viewport and UV draw handlers now run only while Power Select Plus is active in the corresponding editor. Switching tools, closing editors or disabling the extension releases the handlers.
+
+Заменили собственный загрузчик модулей обычными импортами Python. Обработчики отрисовки включаются при активации Power Select Plus в соответствующем редакторе и снимаются при смене инструмента, закрытии редактора или отключении расширения.
+
 # Power Select Plus 1.0.3
 
 Seth Fentress confirmed CC0 1.0 for the original toolbar icon. The extension includes the CC0 text and updated credits. The code remains GPL-3.0-or-later.

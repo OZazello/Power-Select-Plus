@@ -1,4 +1,4 @@
-from .. import ADDON_ID
+from ..preferences import ADDON_ID
 from math import cos, sin, tau
 from typing import NamedTuple
 

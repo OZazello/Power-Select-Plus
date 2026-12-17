@@ -5,54 +5,26 @@
 #
 # ===================================================================
 
-import sys
-from importlib import import_module, reload
-
 import bpy
 from bpy.props import BoolProperty, PointerProperty, StringProperty
 from bpy.types import PropertyGroup
 
+from . import preferences as addon_preferences
+from .code import (
+    curve_hover, curve_insert, edge_insert, keymap_help, laser, laser_preview,
+    mesh_hover, object_hover, ops, overlays, point_merge, ui_tools, uv_brush,
+    uv_hover, viewport_bar,
+)
 
 ADDON_ID = __package__
 IS_EXTENSION = ADDON_ID.startswith("bl_ext.")
-
-
-def _load_component(name):
-    # Blender keeps submodules cached after updating or failing to enable the add-on.
-    # Resolve them by qualified name because old versions exported a "preferences" object.
-    module = sys.modules.get(f"{__package__}.{name}")
-    return (
-        reload(module) if module is not None else import_module(f".{name}", __package__)
-    )
-
-
-_load_component("modules.sfu")
-_load_component("code.outline_geometry")
-_load_component("code.drag_feedback")
-_load_component("code.pick_width")
-laser = _load_component("code.laser")
-keymap_help = _load_component("code.keymap_help")
-viewport_bar = _load_component("code.viewport_bar")
-mesh_hover = _load_component("code.mesh_hover")
-curve_hover = _load_component("code.curve_hover")
-point_merge = _load_component("code.point_merge")
-curve_insert = _load_component("code.curve_insert")
-edge_insert = _load_component("code.edge_insert")
-uv_hover = _load_component("code.uv_hover")
-uv_brush = _load_component("code.uv_brush")
-object_hover = _load_component("code.object_hover")
-_load_component("code.laser_hit")
-laser_preview = _load_component("code.laser_preview")
-addon_preferences = _load_component("preferences")
-ops = _load_component("code.ops")
-ui_tools = _load_component("code.ui_tools")
 
 bl_info = {
     "name": "Power Select Plus",
     "author": "Seth Fentress, OZazello, Codex (OpenAI)",
     "doc_url": "https://github.com/OZazello/Power-Select-Plus",
     "tracker_url": "https://github.com/OZazello/Power-Select-Plus/issues",
-    "version": (1, 0, 3),
+    "version": (1, 0, 4),
     "blender": (5, 2, 0),
     "location": "3D View and UV Editor > Toolbar",
     "description": "Select, move and insert mesh and curve points with contextual highlighting",
@@ -102,19 +74,20 @@ def register():
         laser_preview.register()
         object_hover.register()
         ui_tools.register()
+        overlays.register()
     except Exception:
         unregister()
         raise
 
 
 def unregister():
+    overlays.unregister()
     uv_brush.unregister()
     object_hover.unregister()
     laser_preview.unregister()
     laser.unregister()
     ui_tools.unregister()
     viewport_bar.unregister()
-    curve_hover.unregister()
     uv_hover.unregister()
     mesh_hover.unregister()
     if hasattr(bpy.types.WindowManager, "power_select"):
